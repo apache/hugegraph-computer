@@ -150,6 +150,14 @@ cd vermeer
 ./vermeer --env=worker &
 ```
 
+For a fresh single-user setup, leave `worker_group` unset in `config/worker.ini`.
+The Worker joins the common pool and can process the first graph without a separate allocation.
+
+If the deployment uses named groups, set the intended group before registering a new Worker.
+A group named `default` also needs an allocation to a space or graph. The Master keeps the saved
+group when a Worker reconnects. For an existing Worker, check its group assignment on the Master
+before changing the local example.
+
 The `--env` parameter specifies the configuration file name in the `config/` folder (e.g., `master.ini`, `worker.ini`).
 
 Master and Worker must run the same Vermeer version: registration rejects a
@@ -413,8 +421,8 @@ master_peer = 127.0.0.1:6689
 # Run mode
 run_mode = worker
 
-# Worker group identifier
-worker_group = default
+# Optional named group. Allocate it to a space or graph before use.
+# worker_group = example
 ```
 
 For advanced connection troubleshooting, `grpc_dial_timeout` or `VERMEER_GRPC_DIAL_TIMEOUT` bounds Worker peer dialing.
