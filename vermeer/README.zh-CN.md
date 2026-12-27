@@ -27,9 +27,14 @@ docker-compose up -d
 
 ```
 master: ./vermeer --env=master
-worker: ./vermeer --env=worker01
+worker: ./vermeer --env=worker
 ```
-参数env是指定使用config文件夹下的配置文件名
+
+`--env` 指定 `config/` 目录中的配置文件名。单机首次运行时，保留 `worker.ini` 的默认配置，不设置 `worker_group`。
+这样 Worker 会加入公共资源池，第一次加载图就能分配到 Worker。
+
+使用专属工作组时，请在新 Worker 首次注册前显式设置组名，并将组分配给图空间或图。`default` 也是普通组名。
+已注册的 Worker 重新连接时沿用 Master 保存的分组。若已有 Worker 无法接收任务，请先在 Master 上核对分组和资源分配。
 
 ```
 ./vermeer.sh start master

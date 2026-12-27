@@ -21,10 +21,12 @@ import (
 	"context"
 	"maps"
 	"net"
+	"path/filepath"
 	"sync"
 	"testing"
 	"time"
 
+	"github.com/Unknwon/goconfig"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/connectivity"
 	"google.golang.org/grpc/credentials/insecure"
@@ -98,6 +100,37 @@ func TestWorkerAvailabilityRespectsSpaceAllocation(t *testing.T) {
 				t.Fatal("readiness changed allocations")
 			}
 		})
+	}
+}
+
+func TestWorkerAvailabilityWithQuickStartConfig(t *testing.T) {
+	config, err := goconfig.LoadConfigFile(filepath.Join("..", "..", "..", "config", "worker.ini"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	settings, err := config.GetSection("default")
+	if err != nil {
+		t.Fatal(err)
+	}
+	// A fresh Master has no group allocations. The Worker uses the common
+	// pool when the sample omits worker_group.
+	group, ok := settings["worker_group"]
+	if !ok {
+		group = "$"
+	}
+	manager := workerManager{
+		workersByName: map[string]*WorkerClient{
+			"worker": {
+				Name:        "worker",
+				Group:       group,
+				Connection:  readyWorkerConnection(t),
+				taskStreams: readyTaskStreams(),
+			},
+		},
+		groupMapper: map[string]string{},
+	}
+	if !manager.HasAvailableWorkers("first", nil) {
+		t.Fatalf("a fresh graph cannot use the packaged Worker in group %q", group)
 	}
 }
 
