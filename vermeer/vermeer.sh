@@ -1,3 +1,4 @@
+#!/bin/bash
 #
 # Licensed to the Apache Software Foundation (ASF) under one or more
 # contributor license agreements.  See the NOTICE file distributed with
@@ -14,7 +15,6 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
-#!/bin/bash
 #readonly CUR_SHELL=$(realpath $0)
 #readonly CUR_SHELL_DIR=$(dirname $CUR_SHELL)
 readonly CUR_SHELL_DIR=$(cd "$(dirname "$0")" && pwd -P)
