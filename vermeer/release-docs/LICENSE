@@ -222,6 +222,8 @@ See licenses/ for text of these licenses.
     (The MIT License) * Bootstrap 3 Glyphicons CSS(bootstrap-glyphicons:3.3.7-https://getbootstrap.com/ )
     (The MIT License) * Font Awesome 5 Free CSS(fontawesome-free:5.x-https://fontawesome.com/ )
     (The MIT License) * Glyphicons Halflings Font(glyphicons-halflings-regular-https://glyphicons.com/ )
+    (The MIT License) * supervisord(supervisord:0.6.9-https://github.com/ochinchina/supervisord/releases/tag/v0.6.9 )
+      See licenses/LICENSE-supervisord.txt.
 
 ========================================================================
 Third party Apache 2.0 licenses
