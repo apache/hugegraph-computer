@@ -3,6 +3,24 @@
 ## 简介
 Vermeer是一个基于内存的高性能分布式图计算平台，支持15+图算法。支持自定义算法扩展，支持自定义数据源接入。
 
+## 在 Hubble 中运行 PageRank
+
+![查看六个顶点的 PageRank 得分](../.github/assets/vermeer/03-vermeer-pagerank-results.png)
+
+<details>
+<summary>为已加载的图设置 PageRank 参数</summary>
+
+![为已加载的图设置 PageRank 参数](../.github/assets/vermeer/01-vermeer-loaded-pagerank.png)
+
+</details>
+
+<details>
+<summary>查看加载与计算任务的完成状态</summary>
+
+![查看加载与计算任务的完成状态](../.github/assets/vermeer/02-vermeer-tasks-success.png)
+
+</details>
+
 ## 基于 Docker 运行
 
 拉取镜像

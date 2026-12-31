@@ -14,6 +14,24 @@ Vermeer is a high-performance in-memory graph computing platform with a single-b
 - **Multi-Source Support**: HugeGraph, local CSV, HDFS
 - **20+ Graph Algorithms**: Production-ready implementations
 
+## PageRank in Hubble
+
+![Inspect the PageRank scores for six vertices](../.github/assets/vermeer/03-vermeer-pagerank-results.png)
+
+<details>
+<summary>Set PageRank parameters for a loaded graph</summary>
+
+![Set PageRank parameters for a loaded graph](../.github/assets/vermeer/01-vermeer-loaded-pagerank.png)
+
+</details>
+
+<details>
+<summary>Check completed load and compute tasks</summary>
+
+![Check completed load and compute tasks](../.github/assets/vermeer/02-vermeer-tasks-success.png)
+
+</details>
+
 ## Architecture
 
 ```mermaid
@@ -151,7 +169,12 @@ master=$!
 curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:6688/api/v1/healthcheck
 ./vermeer --env=worker -http_peer=127.0.0.1:6788 -grpc_peer=127.0.0.1:6789 &
 worker=$!
-# Stop after testing
+curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:6788/healthcheck
+```
+
+Stop the local test in the same shell when finished.
+
+```bash
 kill "$worker" "$master"
 ```
 
