@@ -731,8 +731,10 @@ If you modify `.proto` files, regenerate Go code:
 go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.28.0
 go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.2.0
 
-# Generate (adjust protoc path for your platform)
-vermeer/tools/protoc/linux64/protoc vermeer/apps/protos/*.proto --go-grpc_out=vermeer/apps/protos/. --go_out=vermeer/apps/protos/. # please note remove license header if any
+# From vermeer/, use the compiler and include files installed together by make init.
+# Use osxm1 instead of linux64 for Apple silicon.
+tools/protoc/linux64/protoc -I apps/protos -I tools/protoc/linux64/include \
+  --go-grpc_out=apps/protos --go_out=apps/protos apps/protos/*.proto
 ```
 
 ## Performance Tuning

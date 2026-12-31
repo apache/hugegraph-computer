@@ -39,7 +39,9 @@ Regenerate protobuf code after editing `apps/protos/*.proto` (`make init` downlo
 ```bash
 go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.28.0
 go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.2.0
-tools/protoc/<platform>/protoc apps/protos/*.proto --go-grpc_out=apps/protos/. --go_out=apps/protos/.
+platform=linux64  # or osxm1
+tools/protoc/$platform/protoc -I apps/protos -I tools/protoc/$platform/include \
+  --go-grpc_out=apps/protos --go_out=apps/protos apps/protos/*.proto
 ```
 
 ## Key entry points
