@@ -80,7 +80,11 @@ jobs:
       - name: Prepare env and service
         run: |
           "$TRAVIS_DIR/install-env.sh"
-          "$TRAVIS_DIR/load-data-into-hugegraph.sh" "$GRAPH_ENV_VERSION"
+          # The runner CA bundle cannot validate the GroupLens certificate chain.
+          python3 -m pip install certifi==2026.11.20
+          ca_bundle="$(python3 -m certifi)"
+          test -s "$ca_bundle"
+          CURL_CA_BUNDLE="$ca_bundle" "$TRAVIS_DIR/load-data-into-hugegraph.sh" "$GRAPH_ENV_VERSION"
           docker inspect --format '{{.Config.Image}} {{.Image}}' graph
           curl -fsS --max-time 10 http://localhost:8080/versions | tee /tmp/hugegraph-ci-versions.json
           jq -e --arg tag "$GRAPH_ENV_VERSION" '
