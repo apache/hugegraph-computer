@@ -14,6 +14,24 @@ Vermeer is a high-performance in-memory graph computing platform with a single-b
 - **Multi-Source Support**: HugeGraph, local CSV, HDFS
 - **20+ Graph Algorithms**: Production-ready implementations
 
+## PageRank in Hubble
+
+![Inspect the PageRank scores for six vertices](../.github/assets/vermeer/03-vermeer-pagerank-results.png)
+
+<details>
+<summary>Set PageRank parameters for a loaded graph</summary>
+
+![Set PageRank parameters for a loaded graph](../.github/assets/vermeer/01-vermeer-loaded-pagerank.png)
+
+</details>
+
+<details>
+<summary>Check completed load and compute tasks</summary>
+
+![Check completed load and compute tasks](../.github/assets/vermeer/02-vermeer-tasks-success.png)
+
+</details>
+
 ## Architecture
 
 ```mermaid
@@ -140,14 +158,24 @@ docker-compose up -d
 ### Option 2: Binary Download
 
 ```bash
-# Download binary (replace version and platform)
-wget https://github.com/apache/hugegraph-computer/releases/download/vX.X.X/vermeer-linux-amd64.tar.gz
-tar -xzf vermeer-linux-amd64.tar.gz
-cd vermeer
+# After verifying the Linux archive, use arm64 on AArch64.
+name=apache-hugegraph-vermeer-linux-amd64-1.8.0
+tar -xzf "$name.tar.gz"
+cd "$name"
 
-# Run master and worker
-./vermeer --env=master &
-./vermeer --env=worker &
+# Local test only. The sample configuration listens on all interfaces without authentication.
+./vermeer --env=master -http_peer=127.0.0.1:6688 -grpc_peer=127.0.0.1:6689 &
+master=$!
+curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:6688/api/v1/healthcheck
+./vermeer --env=worker -http_peer=127.0.0.1:6788 -grpc_peer=127.0.0.1:6789 &
+worker=$!
+curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:6788/healthcheck
+```
+
+Stop the local test in the same shell when finished.
+
+```bash
+kill "$worker" "$master"
 ```
 
 For a fresh single-user setup, leave `worker_group` unset in `config/worker.ini`.
@@ -198,7 +226,7 @@ make build-linux-amd64
 make build-linux-arm64
 ```
 
-**Alternative**: Use build script:
+To package a Linux archive in `output/`, use Go 1.23.7, Git, Python 3, make, npm, curl and tar.
 
 ```bash
 # Auto-detect platform
@@ -681,7 +709,7 @@ Run Vermeer as a daemon with automatic restarts and log rotation:
 
 ```bash
 # Configuration in config/supervisor.conf
-./tools/supervisord -c config/supervisor.conf -d
+./supervisord -c config/supervisor.conf -d
 ```
 
 Sample supervisor configuration:

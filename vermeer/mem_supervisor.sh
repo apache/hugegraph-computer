@@ -28,11 +28,6 @@ while true; do
     threshold=10485760
     if [ ${available_mem} -lt ${threshold} ]; then
         echo "Warning: Available memory is below ${threshold} kB!"
-        vermeer_pids=$(ps ax | grep vermeer | grep -v "grep" | awk '{print $1}')
-        for vermeer_pid in ${vermeer_pids}; do
-            echo "Kill Vermeer PID: ${vermeer_pid}"
-            kill ${vermeer_pid}
-        done
     fi
 
     sleep 1s

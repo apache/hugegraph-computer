@@ -3,6 +3,24 @@
 ## 简介
 Vermeer是一个基于内存的高性能分布式图计算平台，支持15+图算法。支持自定义算法扩展，支持自定义数据源接入。
 
+## 在 Hubble 中运行 PageRank
+
+![查看六个顶点的 PageRank 得分](../.github/assets/vermeer/03-vermeer-pagerank-results.png)
+
+<details>
+<summary>为已加载的图设置 PageRank 参数</summary>
+
+![为已加载的图设置 PageRank 参数](../.github/assets/vermeer/01-vermeer-loaded-pagerank.png)
+
+</details>
+
+<details>
+<summary>查看加载与计算任务的完成状态</summary>
+
+![查看加载与计算任务的完成状态](../.github/assets/vermeer/02-vermeer-tasks-success.png)
+
+</details>
+
 ## 基于 Docker 运行
 
 拉取镜像
@@ -24,6 +42,8 @@ docker-compose up -d
 ```
 
 ## 运行
+
+解压对应架构的 Linux 包并进入根目录。默认示例监听所有网卡且未启用认证。本机测试请按 [英文快速入门](README.md#option-2-binary-download) 绑定回环地址。
 
 ```
 master: ./vermeer --env=master
@@ -50,7 +70,7 @@ worker: ./vermeer --env=worker
 
 ````
 # 启动 run as daemon
-./supervisord -c supervisor.conf -d
+./supervisord -c config/supervisor.conf -d
 ````
 
 ## 从源码编译
@@ -83,10 +103,10 @@ make
 ```
 
 构建过程会自动:
-1. 自动检测操作系统和架构（如果未提供参数）
-2. 下载所需的二进制工具(supervisord, protoc)
+1. 未指定架构时选择本机架构，目标系统为 Linux
+2. 用 Git 获取固定版本的 supervisord 源码
 3. 生成 Web UI 资源文件
-4. 构建 vermeer 二进制文件
+4. 编译两个程序，用 Python 3 汇总许可材料，生成发行包到 `output/`
 
 ### 构建目标
 
