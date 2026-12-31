@@ -73,6 +73,8 @@ header: # `header` section is configurations for source codes license header.
     - '**/target/*'
     - '**/go.mod'
     - '**/go.sum'
+    # Google Protobuf includes retain their upstream BSD headers.
+    - 'vermeer/tools/protoc/*/include/google/protobuf/**/*.proto'
   comment: on-failure # on what condition license-eye will comment on the pull request, `on-failure`, `always`, `never`.
 
   # license-location-threshold specifies the index threshold where the license header can be located,
