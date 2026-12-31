@@ -15,7 +15,6 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
-#! /bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
 arch=${1:-$(go env GOHOSTARCH)}
