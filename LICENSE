@@ -199,3 +199,46 @@
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+
+Google Protocol Buffers (BSD 3-Clause)
+--------------------------------------
+
+The following compiler include files retain Google's copyright notice and
+full license terms in their respective source headers.
+
+  vermeer/tools/protoc/linux64/include/google/protobuf/any.proto
+  vermeer/tools/protoc/linux64/include/google/protobuf/api.proto
+  vermeer/tools/protoc/linux64/include/google/protobuf/compiler/plugin.proto
+  vermeer/tools/protoc/linux64/include/google/protobuf/descriptor.proto
+  vermeer/tools/protoc/linux64/include/google/protobuf/duration.proto
+  vermeer/tools/protoc/linux64/include/google/protobuf/empty.proto
+  vermeer/tools/protoc/linux64/include/google/protobuf/field_mask.proto
+  vermeer/tools/protoc/linux64/include/google/protobuf/source_context.proto
+  vermeer/tools/protoc/linux64/include/google/protobuf/struct.proto
+  vermeer/tools/protoc/linux64/include/google/protobuf/timestamp.proto
+  vermeer/tools/protoc/linux64/include/google/protobuf/type.proto
+  vermeer/tools/protoc/linux64/include/google/protobuf/wrappers.proto
+  vermeer/tools/protoc/osxm1/include/google/protobuf/any.proto
+  vermeer/tools/protoc/osxm1/include/google/protobuf/api.proto
+  vermeer/tools/protoc/osxm1/include/google/protobuf/compiler/plugin.proto
+  vermeer/tools/protoc/osxm1/include/google/protobuf/descriptor.proto
+  vermeer/tools/protoc/osxm1/include/google/protobuf/duration.proto
+  vermeer/tools/protoc/osxm1/include/google/protobuf/empty.proto
+  vermeer/tools/protoc/osxm1/include/google/protobuf/field_mask.proto
+  vermeer/tools/protoc/osxm1/include/google/protobuf/source_context.proto
+  vermeer/tools/protoc/osxm1/include/google/protobuf/struct.proto
+  vermeer/tools/protoc/osxm1/include/google/protobuf/timestamp.proto
+  vermeer/tools/protoc/osxm1/include/google/protobuf/type.proto
+  vermeer/tools/protoc/osxm1/include/google/protobuf/wrappers.proto
+  vermeer/tools/protoc/win64/include/google/protobuf/any.proto
+  vermeer/tools/protoc/win64/include/google/protobuf/api.proto
+  vermeer/tools/protoc/win64/include/google/protobuf/compiler/plugin.proto
+  vermeer/tools/protoc/win64/include/google/protobuf/descriptor.proto
+  vermeer/tools/protoc/win64/include/google/protobuf/duration.proto
+  vermeer/tools/protoc/win64/include/google/protobuf/empty.proto
+  vermeer/tools/protoc/win64/include/google/protobuf/field_mask.proto
+  vermeer/tools/protoc/win64/include/google/protobuf/source_context.proto
+  vermeer/tools/protoc/win64/include/google/protobuf/struct.proto
+  vermeer/tools/protoc/win64/include/google/protobuf/timestamp.proto
+  vermeer/tools/protoc/win64/include/google/protobuf/type.proto
+  vermeer/tools/protoc/win64/include/google/protobuf/wrappers.proto

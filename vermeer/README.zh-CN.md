@@ -138,9 +138,7 @@ go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.28.0
 go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.2.0
 
 # 生成 protobuf 文件
-# 在 vermeer/ 下运行，使用 make init 安装的同一版本编译器与头文件。Linux 上将 osxm1 换成 linux64。
-tools/protoc/osxm1/protoc -I apps/protos -I tools/protoc/osxm1/include \
-  --go-grpc_out=apps/protos --go_out=apps/protos apps/protos/*.proto
+tools/protoc/osxm1/protoc *.proto --go-grpc_out=. --go_out=.
 ```
 
 ---
