@@ -29,7 +29,8 @@ docker network create ci
 docker run --pull=always -itd --name=graph --network ci -p 8080:8080 \
     hugegraph/hugegraph:"${GRAPH_ENV_VERSION}" && sleep 6
 
-wget http://files.grouplens.org/datasets/movielens/ml-latest-small.zip
+curl -fsSL --proto '=https' https://files.grouplens.org/datasets/movielens/ml-latest-small.zip -o ml-latest-small.zip
+echo '696d65a3dfceac7c45750ad32df2c259311949efec81f0f144fdfb91ebc9e436  ml-latest-small.zip' | sha256sum -c -
 unzip -d "${DATASET_DIR}" ml-latest-small.zip
 
 cd "${DATASET_DIR}"/.. && pwd && ls -lh ./*
